@@ -225,3 +225,17 @@
         that:
           - ending_newline is success
           - ending_newline_variable == "line 1\nline 2\n"
+
+    - when: ansible_version.full is version('2.22', '>=')
+      block:
+        - name: Test load_vars with secrets registration
+          community.sops.load_vars:
+            file: simple.sops.yaml
+            register_values_as_secrets: true
+          register: load_vars_secrets
+
+        - assert:
+            that:
+              - load_vars_secrets is success
+              - ('bar' | ansible.builtin.mask_secrets) == '$REDACTED$'
+              - ('foo' | ansible.builtin.mask_secrets) == 'foo'
