@@ -30,7 +30,7 @@ except ImportError:
 
 def _collect_recursively(value, collected_values, int_to_string):
     if isinstance(value, Mapping):
-        for v in value.items():
+        for v in value.values():
             _collect_recursively(v, collected_values, int_to_string=int_to_string)
     elif isinstance(value, string_type):
         collected_values.append(value)
