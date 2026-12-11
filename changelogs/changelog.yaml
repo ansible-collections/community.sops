@@ -747,3 +747,13 @@ releases:
       - 2.5.1.yml
       - 310-vars-load_vars-rstrip.yml
     release_date: '2026-11-08'
+  2.5.2:
+    changes:
+      bugfixes:
+        - load_vars, sops vars plugin - fix ``register_values_as_secrets`` also registering
+          dictionary keys as secrets instead of only dictionary values (https://github.com/ansible-collections/community.sops/issues/312).
+      release_summary: Bugfix release.
+    fragments:
+      - 2.5.2.yml
+      - 312-secrets-dict-keys.yml
+    release_date: '2026-12-11'

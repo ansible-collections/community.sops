@@ -4,6 +4,19 @@ Community SOPS Release Notes
 
 .. contents:: Topics
 
+v2.5.2
+======
+
+Release Summary
+---------------
+
+Bugfix release.
+
+Bugfixes
+--------
+
+- load_vars, sops vars plugin - fix ``register_values_as_secrets`` also registering dictionary keys as secrets instead of only dictionary values (https://github.com/ansible-collections/community.sops/issues/312).
+
 v2.5.1
 ======
 
